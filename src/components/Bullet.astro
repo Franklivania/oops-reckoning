@@ -1,0 +1,155 @@
+---
+/**
+ * A button built like a round: rim, extractor groove, brass case, copper nose.
+ * The nose and case are separate parts so the round can seat, recoil and fire.
+ */
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  size?: 'small' | 'large';
+  id?: string;
+}
+const { href, type = 'button', size = 'large', id } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attrs = href ? { href } : { type };
+---
+
+<Tag class:list={['bullet', size]} id={id} {...attrs}>
+  <span class="rim" aria-hidden="true"></span>
+  <span class="groove" aria-hidden="true"></span>
+  <span class="case"><span class="label"><slot /></span></span>
+  <span class="nose" aria-hidden="true"></span>
+</Tag>
+
+<style is:global>
+  .bullet {
+    --h: 4rem;
+    --shine: 0%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: var(--h);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #2a1605;
+    font: 600 1.3rem/1 var(--plain);
+    text-decoration: none;
+    text-shadow: none;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 0.55rem 0.5rem rgb(8 6 4 / 0.42));
+    transition: filter 0.35s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+  .bullet.small {
+    --h: 2.75rem;
+    font-size: 1.05rem;
+  }
+
+  /* Light wraps the cylinder from top to bottom */
+  .bullet .rim,
+  .bullet .groove,
+  .bullet .case {
+    background: linear-gradient(
+      180deg,
+      #6d4413 0%,
+      #b9822c 9%,
+      #f3d283 22%,
+      #fff3c4 29%,
+      #e6b656 38%,
+      #d09a3c 56%,
+      #a96f22 74%,
+      #6b420f 89%,
+      #a87a38 100%
+    );
+  }
+  .bullet .rim {
+    width: calc(var(--h) * 0.1);
+    height: 100%;
+    border-radius: calc(var(--h) * 0.07) 2px 2px calc(var(--h) * 0.07);
+  }
+  .bullet .groove {
+    width: calc(var(--h) * 0.085);
+    height: 80%;
+    filter: brightness(0.62);
+  }
+  .bullet .case {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-items: center;
+    height: 96%;
+    padding-inline: calc(var(--h) * 0.42) calc(var(--h) * 0.36);
+    border-radius: 3px 2px 2px 3px;
+    overflow: hidden;
+    box-shadow: inset -3px 0 3px -1px rgb(70 38 6 / 0.7);
+  }
+  .bullet .case::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgb(255 250 225 / 0.75) 50%, transparent 65%);
+    transform: translateX(-110%);
+  }
+  .bullet .label {
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+    text-shadow: 0 1px 0 rgb(255 240 190 / 0.65);
+  }
+  .bullet .nose {
+    width: calc(var(--h) * 0.92);
+    height: 88%;
+    margin-left: calc(var(--h) * -0.1);
+    /* An ogive: flat shank, then a long round curve to a blunt tip */
+    border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+    background:
+      linear-gradient(90deg, rgb(60 22 8 / 0.65) 0 6%, transparent 16%),
+      linear-gradient(
+        180deg,
+        #5b2413 0%,
+        #a4502f 12%,
+        #efa27c 25%,
+        #ffd9bf 31%,
+        #cf7750 42%,
+        #b05f48 58%,
+        #7e3822 78%,
+        #4a1c0e 92%,
+        #8f4a31 100%
+      );
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+
+  @media (hover: hover) {
+    .bullet:hover {
+      filter: drop-shadow(0 0.8rem 0.7rem rgb(8 6 4 / 0.5)) brightness(1.05);
+    }
+    .bullet:hover .nose {
+      transform: translateX(calc(var(--h) * 0.1));
+    }
+    .bullet:hover .case::after {
+      transform: translateX(110%);
+      transition: transform 0.7s ease-out;
+    }
+  }
+  .bullet:active {
+    transform: translateX(-6px);
+    transition-duration: 0.06s;
+  }
+  .bullet:focus-visible {
+    border-radius: 6px calc(var(--h) * 0.5) calc(var(--h) * 0.5) 6px;
+  }
+  .bullet[aria-busy='true'] {
+    cursor: progress;
+  }
+  .bullet.fired .nose {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bullet,
+    .bullet * {
+      transition: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,302 @@
+@import '@fontsource/bungee/latin-400.css';
+@import '@fontsource/cinzel/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+
+:root {
+  /* Sampled from the two volumes */
+  --paper: #fdfdfb;
+  --dust: #e2d5c1;
+  --earth: #49392c;
+  --uniform: #597678;
+  --night: #2a2c32;
+  --cover: #343240;
+  --ink: #08090c;
+  --pod: #99e8b3;
+  --alarm: #a3341f;
+
+  --title: 'Bungee', 'Arial Black', sans-serif;
+  --voice: 'Cinzel', 'Times New Roman', serif;
+  --plain: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--plain);
+  font-weight: 500;
+  font-size: 112.5%;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pod);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 50;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: 0;
+  display: none;
+}
+.gl #stage {
+  display: block;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- The scroll story ---------- */
+
+.spacer {
+  position: relative;
+}
+.gl .spacer {
+  height: calc(var(--screens) * 100svh);
+}
+
+.beat {
+  font-family: var(--voice);
+  font-size: clamp(2rem, 6.2vw, 5.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.gl .beat,
+.gl .volume {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gl .beat {
+  left: var(--gutter);
+  right: var(--gutter);
+  text-align: center;
+}
+.gl .beat[data-tone='ink'] {
+  color: #17100e;
+}
+.gl .beat[data-tone='paper'] {
+  color: var(--paper);
+  text-shadow: 0 0 0.5em rgb(8 9 12 / 0.55);
+}
+.gl .beat[data-place='high'] {
+  top: 15svh;
+}
+.gl .beat[data-place='middle'] {
+  top: 50svh;
+  translate: 0 -50%;
+}
+.gl .beat[data-place='low'] {
+  bottom: 12svh;
+}
+.gl .beat[data-place='left'],
+.gl .beat[data-place='right'] {
+  top: 50svh;
+  translate: 0 -50%;
+  max-width: 7.2em;
+}
+.gl .beat[data-place='left'] {
+  right: auto;
+  text-align: left;
+}
+.gl .beat[data-place='right'] {
+  left: auto;
+  text-align: right;
+}
+.beat[data-kind='clock'] {
+  font-family: var(--title);
+  font-size: clamp(6rem, 27vw, 26rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.beat .w {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+
+.volume {
+  max-width: min(25rem, 88vw);
+}
+.volume h3 {
+  font-family: var(--title);
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+  line-height: 1;
+}
+.volume .title {
+  font-family: var(--voice);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  margin-top: 0.7rem;
+}
+.volume .body {
+  margin-top: 0.6rem;
+  font-size: 1.15rem;
+}
+.gl .volume {
+  top: 46svh;
+  translate: 0 -50%;
+}
+.gl .volume[data-id='one'] {
+  left: 54vw;
+  max-width: min(25rem, 38vw);
+}
+.gl .volume[data-id='two'] {
+  right: 54vw;
+  max-width: min(25rem, 38vw);
+}
+.volume img {
+  width: min(16rem, 60vw);
+  margin-bottom: 1.25rem;
+}
+.gl .volume img {
+  display: none;
+}
+
+.both {
+  text-align: center;
+}
+.both p {
+  font-family: var(--voice);
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .gl .beat[data-place='left'],
+  .gl .beat[data-place='right'] {
+    inset: auto var(--gutter) 11svh;
+    translate: none;
+    max-width: none;
+    text-align: center;
+  }
+  .gl .both[data-place] {
+    bottom: 28svh;
+  }
+  .gl .volume[data-id] {
+    inset: auto var(--gutter) 7svh;
+    translate: none;
+    margin-inline: auto;
+    max-width: 26rem;
+    text-align: center;
+  }
+}
+
+/* ---------- Opening ---------- */
+
+.opening {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+.opening p {
+  font-family: var(--voice);
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+}
+.gl .opening {
+  position: fixed;
+  inset: auto var(--gutter) 5svh;
+  color: var(--paper);
+  text-shadow: 0 0 0.6em rgb(20 22 28 / 0.8);
+}
+
+/* ---------- Plain version: no WebGL or no script ---------- */
+
+html:not(.gl) .spacer {
+  padding: 2.5rem var(--gutter);
+  max-width: 62rem;
+  margin-inline: auto;
+}
+html:not(.gl) .opening {
+  margin-block: 2.5rem;
+}
+html:not(.gl) .beat + .beat,
+html:not(.gl) .volume + .both,
+html:not(.gl) .volume + .volume {
+  margin-top: 2.5rem;
+}
+html:not(.gl) .beat[data-kind='clock'] {
+  font-size: clamp(4rem, 16vw, 9rem);
+}
+html:not(.gl) .plain-title {
+  clip-path: none;
+  position: static;
+  width: auto;
+  height: auto;
+  white-space: normal;
+  font-family: var(--title);
+  font-size: clamp(2.6rem, 11vw, 8rem);
+  line-height: 0.95;
+  text-align: center;
+}

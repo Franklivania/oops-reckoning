@@ -1,0 +1,104 @@
+---
+import Bullet from './Bullet.astro';
+---
+
+<header class="hud">
+  <div class="left">
+    <a class="mark" href="#morning" aria-label="Ops Reckoning, back to the start">
+      <img src="/art/logo-ops.webp" alt="" width="216" height="200" />
+    </a>
+    <button class="sound" id="sound" type="button" aria-pressed="false" hidden>Sound off</button>
+  </div>
+  <p class="clock" id="clock" aria-hidden="true">8:51</p>
+  <div class="right">
+    <div class="cta" id="hud-cta"><Bullet href="#notify" size="small">Notify me</Bullet></div>
+  </div>
+</header>
+
+<style>
+  .hud {
+    position: fixed;
+    z-index: 5;
+    inset: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 1rem var(--gutter);
+    color: #17100e;
+    transition: color 0.5s;
+    pointer-events: none;
+  }
+  .hud > * {
+    pointer-events: auto;
+  }
+  :global(html:not(.gl)) .hud {
+    position: static;
+    color: var(--paper);
+  }
+  :global(html.dark-scene) .hud {
+    color: var(--paper);
+  }
+  .left {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .mark img {
+    height: 2.6rem;
+    width: auto;
+    transition: filter 0.5s;
+  }
+  :global(html.dark-scene) .mark img,
+  :global(html:not(.gl)) .mark img {
+    filter: invert(1);
+  }
+  .clock {
+    font-family: var(--title);
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    transition: opacity 0.4s;
+  }
+  :global(html:not(.gl)) .clock {
+    visibility: hidden;
+  }
+  .right {
+    justify-self: end;
+  }
+  .sound {
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 1.05rem/1 var(--plain);
+    cursor: pointer;
+  }
+  .sound:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .cta {
+    transition: opacity 0.4s, visibility 0.4s;
+  }
+  .hud {
+    transition: color 0.5s, opacity 0.4s, visibility 0.4s;
+  }
+  .hud:global(.away),
+  .cta:global(.away) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  @media (max-width: 760px) {
+    .hud {
+      grid-template-columns: auto 1fr auto;
+      gap: 0.9rem;
+    }
+    .clock {
+      font-size: 1.05rem;
+    }
+    .sound {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { links } from '../data/story';
+---
+
+<footer class="credits">
+  <div class="row">
+    <img src="/art/logo-ops.webp" alt="Ops Reckoning" width="216" height="200" loading="lazy" />
+    <img src="/art/logo-dojo.webp" alt="Dojo Labs" width="891" height="200" loading="lazy" />
+    <img src="/art/logo-designinja.webp" alt="Designinja" width="244" height="200" loading="lazy" />
+  </div>
+  <p>
+    Website in collaboration with <a href={links.vania} rel="noopener">Vania Corp</a>
+  </p>
+  <p><a href={links.x} rel="noopener">Follow @opsreckoning on X</a></p>
+</footer>
+
+<style>
+  .credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2.5rem;
+    padding: 1.75rem var(--gutter);
+    /* Not fully opaque on purpose: Chrome can clip the wrong end of the canvas behind an opaque block */
+    background: rgb(52 50 64 / 0.95);
+    color: var(--paper);
+    font-size: 1.1rem;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  img {
+    width: auto;
+    height: 2.4rem;
+    filter: invert(1);
+  }
+</style>
